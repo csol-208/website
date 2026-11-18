@@ -1,0 +1,239 @@
+---
+layout: base.html
+title: Course Environment
+bodyClass: index-page bg-gray-200
+permalink: /devcontainer.html
+---
+
+</div>
+</div>
+</div>
+<!-- End Navbar -->
+
+<!-- Header -->
+<header class="header-2">
+    <div class="page-header min-vh-40 relative"
+        style="background-image: url('./images/windmills.jpg'); background-size: cover; background-position: center;">
+        <span class="mask bg-gradient-dark opacity-4"></span>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 text-center mx-auto">
+                    <h1 class="text-white pt-3 mt-n5">Course Environment</h1>
+                    <p class="lead text-white mt-3">You can run the software we used in class on GitHub Codespaces or
+                        on your own computer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- End Header -->
+
+<div class="card card-body blur shadow-blur mx-3 mx-md-4 mt-n6 mb-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+
+                <section class="pt-4 pb-3">
+                    <p class="lead text-center text-muted">
+                        Everything we ran this semester came from one container image,
+                        <code>ghcr.io/rocker-org/ml-spatial</code>. This page shows you how to get the same
+                        environment after the course ends, first in GitHub Codespaces and then on your own laptop with
+                        VS Code and Docker.
+                    </p>
+                </section>
+
+                <hr class="horizontal dark my-5">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Devcontainers</h2>
+                    <p>A <strong>devcontainer</strong> is a small configuration file that tells VS Code which container
+                        image to run and which extensions to install inside it. The file lives in your repository at
+                        <code>.devcontainer/devcontainer.json</code>. Anyone who opens the repository in a devcontainer,
+                        whether in the cloud or on a laptop, gets the same Python, the same geospatial libraries and the
+                        same editor extensions.</p>
+                    <p>The configuration we use is only a few lines long:</p>
+                    <pre class="bg-light p-3 rounded"><code>{
+  "name": "ml-spatial",
+  "image": "ghcr.io/rocker-org/ml-spatial",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "kilocode.kilo-code"
+      ]
+    }
+  }
+}</code></pre>
+                    <p>The <code>image</code> line names the container image. The Rocker Project builds
+                        <code>ml-spatial</code> with Python, Jupyter, the cloud-native geospatial stack and much else
+                        already installed. The <code>extensions</code> list installs Kilo Code inside the container.
+                        A working copy lives in the example repository at <a
+                            href="https://github.com/cboettig/csol-208-example/tree/main"
+                            target="_blank">github.com/cboettig/csol-208-example</a>.</p>
+                    <p>You can add this file to a repository in two ways. You can copy it from the example repository,
+                        or you can ask Kilo Code to write it for you. Both routes are described below. Asking the agent
+                        is worth trying once, because it is the same skill you will use to set up any other project.
+                    </p>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">GitHub Codespaces</h2>
+                    <p>A Codespace is a virtual machine that GitHub runs for you, with VS Code in your browser. You
+                        need nothing installed except a web browser. GitHub gives every account a monthly allowance of
+                        free Codespace hours, and the Student Developer Pack raises it. GitHub posts the current
+                        allowances in its <a href="https://docs.github.com/en/billing/concepts/product-billing/github-codespaces"
+                            target="_blank">Codespaces billing documentation</a>. A 2-core machine uses up two
+                        core-hours of that allowance for each hour it runs, so stop your Codespace when you are not
+                        using it. You can see your usage at <a href="https://github.com/settings/billing"
+                            target="_blank">github.com/settings/billing</a>.</p>
+
+                    <h3 class="text-berkeley-blue mt-4">Copying the example configuration</h3>
+                    <ol>
+                        <li>Create a new repository on GitHub, or open one you already have.</li>
+                        <li>Copy <a
+                                href="https://github.com/cboettig/csol-208-example/blob/main/.devcontainer/devcontainer.json"
+                                target="_blank"><code>.devcontainer/devcontainer.json</code></a> from the example
+                            repository into the same path in your repository. On GitHub you can do this with
+                            <strong>Add file &rarr; Create new file</strong> and the file name
+                            <code>.devcontainer/devcontainer.json</code>. Commit the file.</li>
+                        <li>Click the green <strong>Code</strong> button, choose the <strong>Codespaces</strong> tab and
+                            click <strong>Create codespace on main</strong>.</li>
+                        <li>Wait while GitHub pulls the image. The image is several gigabytes, so the first start takes
+                            a few minutes. Later starts are much faster.</li>
+                        <li>Open the Kilo Code panel from the sidebar and connect it to a model as described in <a
+                                href="setup.html">Tech Setup</a>.</li>
+                    </ol>
+                    <p class="text-muted">You can also skip the copying and start a Codespace directly from the example
+                        repository, then fork it when you want to keep your work.</p>
+
+                    <h3 class="text-berkeley-blue mt-4">Asking Kilo Code to write the configuration</h3>
+                    <p>This route starts from a plain Codespace with no devcontainer file, so it runs GitHub's default
+                        image. You install Kilo Code by hand, ask it to write the devcontainer file, and then rebuild the
+                        Codespace into the course environment.</p>
+                    <ol>
+                        <li><strong>Start a plain Codespace.</strong> Open a repository that has no
+                            <code>.devcontainer</code> folder and click <strong>Code &rarr; Codespaces &rarr; Create
+                                codespace on main</strong>. A new empty repository works well.</li>
+                        <li><strong>Install Kilo Code.</strong> Open the Extensions panel
+                            (<code>Ctrl+Shift+X</code>, or <code>Cmd+Shift+X</code> on a Mac), search for
+                            <strong>Kilo Code</strong> and install the extension published by Kilo Code
+                            (<code>kilocode.kilo-code</code>).</li>
+                        <li><strong>Add OpenRouter as a provider.</strong> In the Kilo Code panel, open Settings with
+                            the gear icon, go to the <strong>Providers</strong> tab, set the provider to
+                            <strong>OpenRouter</strong> and paste your OpenRouter key.</li>
+                        <li><strong>Choose the model.</strong> We use <strong>DeepSeek V4 Flash</strong> here, but
+                            the exact model does not matter. Check the <a href="https://openrouter.ai/rankings"
+                                target="_blank">OpenRouter rankings</a> to see which models are popular and the <a
+                                href="https://openrouter.ai/models" target="_blank">model list</a> for their prices.
+                            Models with "flash" in the name tend to be fast and inexpensive, and a short configuration
+                            file is well within their abilities.</li>
+                        <li><strong>Ask for the devcontainer.</strong> Type this request into Kilo Code:
+                            <pre class="bg-light p-3 rounded mt-2"><code>set up a devcontainer env that merely uses ghcr.io/rocker-org/ml-spatial and the kilo extension</code></pre>
+                            The word "merely" matters. Without it, models tend to add features, ports, setup scripts and
+                            extra extensions that you do not need.</li>
+                        <li><strong>Check the result.</strong> Open <code>.devcontainer/devcontainer.json</code> and
+                            compare it with the configuration shown at the top of this page. It should name the
+                            <code>ml-spatial</code> image and the Kilo Code extension and little else. If the agent
+                            added more, ask it to remove the extras.</li>
+                        <li><strong>Commit and push the file</strong> from the Source Control panel.</li>
+                        <li><strong>Rebuild the Codespace.</strong> Open the Command Palette
+                            (<code>Ctrl+Shift+P</code>, or <code>Cmd+Shift+P</code> on a Mac) and run
+                            <strong>Codespaces: Rebuild Container</strong>. The Codespace restarts inside the
+                            <code>ml-spatial</code> image with Kilo Code already installed.</li>
+                        <li><strong>Reconnect the model.</strong> The rebuilt container is a new environment, so check
+                            that Kilo Code still has your provider and key, and enter them again if it does not.</li>
+                    </ol>
+
+                    <div class="alert alert-warning mt-3">
+                        <strong>Keep your key out of the repository.</strong> Enter it only in the Kilo Code settings
+                        panel. Check that the agent did not write it into <code>devcontainer.json</code> or any other
+                        file before you commit.
+                    </div>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Local VS Code and Docker</h2>
+                    <p>The same devcontainer file runs on your own computer. This route has no hourly limit and works
+                        offline once the image is downloaded, but it needs a reasonably capable laptop. Plan for at
+                        least 8 GB of memory and about 20 GB of free disk space for the image.</p>
+
+                    <h3 class="text-berkeley-blue mt-4">Installing VS Code</h3>
+                    <p>If you followed <a href="setup.html">Tech Setup</a> you already have VS Code. Otherwise download
+                        it from <a href="https://code.visualstudio.com/"
+                            target="_blank">code.visualstudio.com</a>. Then open the Extensions panel and install the
+                        <strong>Dev Containers</strong> extension published by Microsoft
+                        (<code>ms-vscode-remote.remote-containers</code>). This extension is what lets VS Code open a
+                        folder inside a container.</p>
+
+                    <h3 class="text-berkeley-blue mt-4">Installing Docker</h3>
+                    <p>Docker runs the container image on your computer.</p>
+                    <ul>
+                        <li><strong>Mac and Windows.</strong> Install <a
+                                href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker
+                                Desktop</a> and start it. On Windows, Docker Desktop uses WSL 2 and will offer to set it
+                            up during installation. Docker Desktop is free for personal and educational use.</li>
+                        <li><strong>Linux.</strong> Install Docker Engine by following the instructions for your
+                            distribution at <a href="https://docs.docker.com/engine/install/"
+                                target="_blank">docs.docker.com/engine/install</a>. Then add yourself to the
+                            <code>docker</code> group so that you can run Docker without <code>sudo</code>, and log
+                            out and back in.</li>
+                    </ul>
+                    <p>Check that Docker works by opening a terminal and running:</p>
+                    <pre class="bg-light p-3 rounded"><code>docker run hello-world</code></pre>
+                    <p>On Docker Desktop, open <strong>Settings &rarr; Resources</strong> and give Docker at least 4 GB
+                        of memory. Spatial work on large rasters can use more.</p>
+                    <p class="text-muted">The <code>ml-spatial</code> image is built for both Intel and ARM processors,
+                        so it runs natively on Apple Silicon Macs.</p>
+
+                    <h3 class="text-berkeley-blue mt-4">Opening a repository in the container</h3>
+                    <ol>
+                        <li>Clone a repository that contains <code>.devcontainer/devcontainer.json</code>. You can use
+                            the repository you set up in a Codespace above, or the example repository:
+                            <pre class="bg-light p-3 rounded mt-2"><code>git clone https://github.com/cboettig/csol-208-example.git</code></pre>
+                        </li>
+                        <li>In VS Code choose <strong>File &rarr; Open Folder</strong> and open the cloned folder.</li>
+                        <li>VS Code notices the devcontainer file and offers <strong>Reopen in Container</strong>. Click
+                            it. If you miss the prompt, run <strong>Dev Containers: Reopen in Container</strong> from
+                            the Command Palette.</li>
+                        <li>Wait while Docker downloads the image. The first download is several gigabytes and can take
+                            a while on a slow connection. After that the container starts in seconds.</li>
+                        <li>Open the Kilo Code panel and connect it to a model as described in <a
+                                href="setup.html">Tech Setup</a>.</li>
+                    </ol>
+                    <p>The green or blue indicator in the bottom-left corner of VS Code shows
+                        <strong>Dev Container: ml-spatial</strong> while you are working inside the container. Your
+                        files stay in the folder on your own disk, so they persist when the container stops.</p>
+                    <p>You can also write the devcontainer file locally with Kilo Code, exactly as in the Codespaces
+                        route. Open any folder in VS Code without a container, give Kilo Code the same request, and then
+                        run <strong>Dev Containers: Reopen in Container</strong>.</p>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Troubleshooting</h2>
+                    <ul>
+                        <li><strong>The container never finishes building.</strong> Check that Docker is running and
+                            that you have enough free disk space. In a Codespace, open the creation log from the
+                            notification that appears while it builds.</li>
+                        <li><strong>VS Code does not offer to reopen in a container.</strong> Check that the file is at
+                            <code>.devcontainer/devcontainer.json</code> exactly and that the Dev Containers extension
+                            is installed.</li>
+                        <li><strong>Kilo Code is missing inside the container.</strong> Check that the extension
+                            identifier in the file is <code>kilocode.kilo-code</code>, then rebuild the container.</li>
+                        <li><strong>Python or a package behaves differently than it did in class.</strong> The
+                            <code>ml-spatial</code> image is updated over time. To freeze a version, find the
+                            digest of the image you are running with
+                            <code>docker images --digests</code> and write it into the file as
+                            <code>ghcr.io/rocker-org/ml-spatial@sha256:&hellip;</code>. Every later build then uses
+                            exactly that image.</li>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</div>
