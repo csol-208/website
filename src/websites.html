@@ -1,0 +1,284 @@
+---
+layout: base.html
+title: Project Websites
+bodyClass: index-page bg-gray-200
+permalink: /websites.html
+---
+
+</div>
+</div>
+</div>
+<!-- End Navbar -->
+
+<!-- Header -->
+<header class="header-2">
+    <div class="page-header min-vh-40 relative"
+        style="background-image: url('./images/windmills.jpg'); background-size: cover; background-position: center;">
+        <span class="mask bg-gradient-dark opacity-4"></span>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 text-center mx-auto">
+                    <h1 class="text-white pt-3 mt-n5">Project Websites</h1>
+                    <p class="lead text-white mt-3">Any GitHub repository can publish a folder of its files as a
+                        public website.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- End Header -->
+
+<div class="card card-body blur shadow-blur mx-3 mx-md-4 mt-n6 mb-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+
+                <section class="pt-4 pb-3">
+                    <p class="lead text-center text-muted">
+                        The course templates came with a website already set up: everything in the
+                        <code>web/</code> folder appeared at a public address each time you pushed. This page shows
+                        you how to set up the same thing in a repository of your own, such as a new project after
+                        the course ends, and why it is worth doing.
+                    </p>
+                </section>
+
+                <hr class="horizontal dark my-5">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">GitHub Pages</h2>
+                    <p><strong>GitHub Pages</strong> is GitHub's free website hosting. You choose one folder of a
+                        repository, and GitHub serves the files in it at</p>
+                    <pre class="bg-light p-3 rounded"><code>https://&lt;owner&gt;.github.io/&lt;repo-name&gt;/</code></pre>
+                    <p>where <code>&lt;owner&gt;</code> is your GitHub username, or the organization that owns the
+                        repository. The file <code>index.html</code> in that folder is the front page. Any other file
+                        is at its own address: <code>web/map.html</code> becomes
+                        <code>https://&lt;owner&gt;.github.io/&lt;repo-name&gt;/map.html</code>.</p>
+                    <p>A small file called a <strong>workflow</strong>, kept in the repository at
+                        <code>.github/workflows/pages.yml</code>, tells GitHub to publish the folder. Each time you
+                        push to <code>main</code>, GitHub Actions runs the workflow and the site updates within a
+                        minute or two. You do not run a server, and there is nothing to keep running.</p>
+                    <p>In this course the published folder is always <code>web/</code>. What goes in it is HTML: a
+                        page Kilo Code writes for you, a map exported from <code>leafmap</code>, an interactive chart,
+                        a small web app made of HTML, CSS and JavaScript, or a report exported from a notebook. Files
+                        those pages load, such as GeoJSON, images or a cloud-optimized GeoTIFF, go alongside them.</p>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Advantages</h2>
+                    <ul>
+                        <li><strong>Anyone can open it.</strong> A colleague, a manager or a hiring committee gets a
+                            link that works in any browser. They need no GitHub account, no Python and no copy of your
+                            data.</li>
+                        <li><strong>Your results can be public while your work stays private.</strong> Only the
+                            <code>web/</code> folder is published. Your notebooks, raw data and prompts stay in the
+                            repository, which can be private.</li>
+                        <li><strong>The site stays current.</strong> Because the site is rebuilt from the repository
+                            on every push, it always shows your latest work. You never upload files by hand or wonder
+                            which version someone is looking at.</li>
+                        <li><strong>Every version is kept.</strong> The repository's history records every change to
+                            the site, so you can see what it said last month or undo a mistake.</li>
+                        <li><strong>It costs nothing and lasts.</strong> GitHub Pages is free. A site made of plain
+                            HTML files has no database, no plugins and no software to update, so it keeps working for
+                            years without attention.</li>
+                        <li><strong>You are not tied to one company.</strong> The site is a folder of ordinary files.
+                            You can open them on your own computer, move them to another host, or hand them to someone
+                            else. Hosted dashboard and website builders keep your work in their own formats.</li>
+                        <li><strong>It suits working with an agent.</strong> A coding agent is good at writing and
+                            editing HTML files in a folder. Asking Kilo Code to "add this map to the website" is a
+                            small, checkable task, and you see the result at a real address a minute later.</li>
+                    </ul>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Limitations</h2>
+                    <ul>
+                        <li><strong>Everything in <code>web/</code> is public.</strong> The site is visible to anyone
+                            on the internet, even when the repository is private. Never put API keys, personal data or
+                            anything confidential in the published folder.</li>
+                        <li><strong>The site is static.</strong> GitHub serves files as they are. Pages can run
+                            JavaScript in the reader's browser, so maps, charts and small apps work, but there is no
+                            server to run Python, keep a login or store what visitors type.</li>
+                        <li><strong>Private repositories need a paid plan.</strong> Publishing from a private
+                            repository in your own account requires GitHub Pro. Students get Pro free through the <a
+                                href="https://education.github.com/pack" target="_blank">GitHub Student Developer
+                                Pack</a>. Public repositories can publish on a free account. Course repositories in
+                            the <code>csol-208</code> organization can publish either way.</li>
+                        <li><strong>Sites have size limits.</strong> GitHub asks that a site stay under 1 GB, and no
+                            single file in a repository can exceed 100 MB. Large rasters belong in cloud storage, with
+                            your page loading them from there.</li>
+                    </ul>
+                </section>
+
+                <hr class="horizontal dark my-5">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Setup</h2>
+                    <p>These steps work in any repository you own, in a Codespace or in VS Code on your own computer.
+                        You do the two steps that happen on the GitHub website yourself. Kilo Code writes the files.
+                    </p>
+                    <ol>
+                        <li><strong>Create or open the repository.</strong> On GitHub, click <strong>New
+                                repository</strong>, or open a repository you already have. Choose
+                            <strong>Public</strong> unless you have GitHub Pro, as explained above. Open it in a
+                            Codespace or clone it to your computer, and connect Kilo Code to a model as described in <a
+                                href="setup.html">Tech Setup</a>. We use <strong>DeepSeek V4 Flash</strong> through
+                            OpenRouter, and any inexpensive model can do this task.</li>
+                        <li><strong>Turn on Pages.</strong> On the repository's GitHub page, click
+                            <strong>Settings</strong>, then <strong>Pages</strong> in the left sidebar. Under
+                            <strong>Build and deployment</strong>, set <strong>Source</strong> to <strong>GitHub
+                                Actions</strong>. Leave the suggested workflows alone, because you will add your own
+                            in the next steps. You can only change this setting on a repository where you are an
+                            admin, which includes every repository in your own account.</li>
+                        <li><strong>Make a front page.</strong> Type this request into Kilo Code:
+                            <pre class="bg-light p-3 rounded mt-2"><code>create web/index.html, a plain page with a title and one paragraph describing this project</code></pre>
+                            If you already have an output you want to share, ask for that instead, for example
+                            <code>save this map as web/index.html</code>.</li>
+                        <li><strong>Add the workflow.</strong> You can copy the workflow from a course template or
+                            ask Kilo Code to write it.
+                            <ul class="mt-2">
+                                <li><strong>Copying it.</strong> Open <a
+                                        href="https://github.com/csol-208/final-project-template/blob/main/.github/workflows/pages.yml"
+                                        target="_blank"><code>.github/workflows/pages.yml</code></a> in the final
+                                    project template and copy its contents. In your repository on GitHub, choose
+                                    <strong>Add file &rarr; Create new file</strong>, name the file
+                                    <code>.github/workflows/pages.yml</code>, paste the contents and commit.</li>
+                                <li><strong>Asking Kilo Code.</strong> Type this request:
+                                    <pre class="bg-light p-3 rounded mt-2"><code>add a github actions workflow that merely publishes the web/ folder to github pages on every push to main, with a build job that uploads the folder and a separate deploy job</code></pre>
+                                    As in the <a href="devcontainer.html">Course Environment</a> guide, the word
+                                    "merely" keeps the model from adding build steps, Jekyll or other features you do
+                                    not need.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Check the workflow.</strong> Open <code>.github/workflows/pages.yml</code> and
+                            compare it with the file shown at the bottom of this page. It should upload
+                            <code>web</code> in one job and deploy it in a second job that <code>needs</code> the
+                            first. Version numbers after the <code>@</code> signs may differ. If the agent added
+                            anything else, ask it to remove the extras.</li>
+                        <li><strong>Commit and push</strong> from the Source Control panel, or ask Kilo Code to do it.
+                        </li>
+                        <li><strong>Watch it publish.</strong> Open the <strong>Actions</strong> tab of the repository
+                            on GitHub. A run named <strong>Publish site</strong> appears within seconds and takes about
+                            a minute. When both of its jobs show a green check, click the run. The site's address is
+                            shown under the deploy job. It is also shown at the top of <strong>Settings &rarr;
+                                Pages</strong>.</li>
+                    </ol>
+                    <p>From then on you only change files in <code>web/</code> and push. You can ask Kilo Code for
+                        changes in plain language, for example <code>add a second page web/results.html with the
+                            chart from my notebook and link to it from the front page</code>.</p>
+
+                    <div class="alert alert-info mt-3">
+                        <strong>Add a link to the site in your README.</strong> Put the address near the top of
+                        <code>README.md</code> so that visitors to the repository can find it. GitHub also lets you
+                        show it beside the repository description: click the gear next to <strong>About</strong> on the
+                        repository page and tick <strong>Use your GitHub Pages website</strong>.
+                    </div>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Troubleshooting</h2>
+                    <ul>
+                        <li><strong>The address shows a 404 page.</strong> Check that <code>web/index.html</code>
+                            exists, with that exact name in lower case. The front page must be called
+                            <code>index.html</code>. Any other file is only reachable at its own address.</li>
+                        <li><strong>The deploy job fails with an error about Pages not being enabled, or a 404
+                                error.</strong> Pages is not turned on, or its source is set to a branch. Set the source
+                            to <strong>GitHub Actions</strong> as in step 2, then open the failed run and click
+                            <strong>Re-run all jobs</strong>.</li>
+                        <li><strong>The deploy job fails with "Multiple artifacts named github-pages".</strong> The
+                            workflow uploads and deploys in a single job, so a re-run finds two copies of the site. Copy
+                            the workflow from the template, which uploads and deploys in separate jobs and has no such
+                            problem.</li>
+                        <li><strong>A page loads but its map, images or styling are missing.</strong> Your site lives
+                            under <code>/&lt;repo-name&gt;/</code>, so a link that begins with a slash, such as
+                            <code>/data/sites.geojson</code>, points to the wrong place. Ask Kilo Code to change every
+                            link and file path in <code>web/</code> to a relative one, such as
+                            <code>data/sites.geojson</code>. Check too that the file is inside <code>web/</code>: files
+                            elsewhere in the repository are not published.</li>
+                        <li><strong>The site does not change after a push.</strong> Check the
+                            <strong>Actions</strong> tab for a failed run. If the run succeeded, your browser may be
+                            showing an old copy, so reload the page while holding <code>Shift</code>.</li>
+                        <li><strong>The push is rejected for a file over 100 MB.</strong> Remove the file from
+                            <code>web/</code>, put it in cloud storage and load it from there.</li>
+                    </ul>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3" id="workflow">
+                    <h2 class="text-berkeley-blue">The workflow file</h2>
+                    <p>This is the workflow used in the course templates. You do not need to understand every line,
+                        but it helps to recognise its parts when you check what an agent wrote.</p>
+                    <pre class="bg-light p-3 rounded" style="font-size: 0.85rem;"><code>{% raw %}name: Publish site
+
+# Publishes the web/ folder to GitHub Pages on every push to main.
+# This is GitHub's standard two-job recipe: one job uploads web/ as an
+# artifact, a second job deploys it. Everything in web/ is served as-is
+# (HTML pages, exported maps, images, GeoJSON), with no build step and no Jekyll.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time. Every push waits its turn: none is cancelled, so
+# students never see a cancelled run when they push several times quickly.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  build:
+    name: upload web/
+    runs-on: ubuntu-latest
+    outputs:
+      artifact: github-pages-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+      # The artifact name carries the attempt number so that "Re-run all jobs"
+      # does not leave two artifacts with the same name in one run.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+          name: github-pages-${{ github.run_attempt }}
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}{% endraw %}</code></pre>
+                    <ul>
+                        <li><code>on</code> runs the workflow on every push to <code>main</code>, and lets you run it
+                            by hand from the Actions tab.</li>
+                        <li><code>concurrency</code> makes pushes publish one at a time, in order, so several quick
+                            pushes never interfere with each other.</li>
+                        <li>The <code>build</code> job copies <code>web/</code> into a package GitHub can publish. To
+                            publish a different folder, change <code>path: web</code>.</li>
+                        <li>The <code>deploy</code> job puts that package online. It runs in its own job so that
+                            re-running a failed deploy works.</li>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</div>

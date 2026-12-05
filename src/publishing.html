@@ -192,47 +192,11 @@ permalink: /publishing.html
                 <!-- Example workflow YAML -->
                 <section class="py-3">
                     <h2 class="text-berkeley-blue">The GitHub Actions Workflow File</h2>
-                    <p>For reference, here is the standard workflow that both methods produce. It lives at
-                        <code>.github/workflows/pages.yml</code> in your repo:</p>
-                    <pre class="bg-light p-3 rounded" style="font-size: 0.85rem;"><code>name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: ["main"]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './docs'    # change to '.' to publish the whole repo root
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4</code></pre>
-                    <p class="text-muted mt-2">Change <code>path: './docs'</code> to any folder you want to publish,
-                        or use <code>'.'</code> for the entire repo root.</p>
+                    <p>Both methods produce a workflow file at <code>.github/workflows/pages.yml</code>. The version
+                        we use in the course templates, with an explanation of each part, is on the <a
+                            href="websites.html#workflow">Project Websites</a> page. It uploads the folder and deploys
+                        it in two separate jobs, which keeps re-runs and quick successive pushes from failing. Change
+                        its <code>path: web</code> line to publish a different folder, such as <code>docs</code>.</p>
                 </section>
 
                 <hr class="horizontal dark my-4">
