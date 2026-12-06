@@ -1,0 +1,231 @@
+---
+layout: base.html
+title: Web Apps
+bodyClass: index-page bg-gray-200
+permalink: /webapps.html
+---
+
+</div>
+</div>
+</div>
+<!-- End Navbar -->
+
+<!-- Header -->
+<header class="header-2">
+    <div class="page-header min-vh-40 relative"
+        style="background-image: url('./images/windmills.jpg'); background-size: cover; background-position: center;">
+        <span class="mask bg-gradient-dark opacity-4"></span>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 text-center mx-auto">
+                    <h1 class="text-white pt-3 mt-n5">Web Apps</h1>
+                    <p class="lead text-white mt-3">An interactive app lets anyone with a link ask their own version
+                        of your question.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- End Header -->
+
+<div class="card card-body blur shadow-blur mx-3 mx-md-4 mt-n6 mb-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+
+                <section class="pt-4 pb-3">
+                    <p class="lead text-center text-muted">
+                        A notebook answers a question for the person who runs it. An app lets a reader choose a
+                        county, a facility or a scenario and watch the answer change. This page explains the kind of
+                        app we build in this course, how to direct Kilo Code to build one, and what to check before
+                        you share it.
+                    </p>
+                </section>
+
+                <hr class="horizontal dark my-5">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Static apps</h2>
+                    <p>The apps in this course are <strong>static</strong>: a handful of files in the
+                        <code>web/</code> folder that GitHub Pages sends to the reader's browser, where all of the
+                        computing happens. There is no server to rent, maintain or keep awake, and the app keeps
+                        working for as long as the files are online. Setting up the website itself is covered in
+                        <a href="websites.html">Project Websites</a>.</p>
+                    <p>Server-based tools such as Streamlit and Shiny re-run Python or R on a server each time a
+                        reader touches a control. They are useful when an app needs a database or a private key, but
+                        someone has to host and pay for that server, and free hosting puts apps to sleep so the first
+                        visitor waits a minute. Most dashboards do not need a server, and a static app avoids those
+                        costs.</p>
+                    <p>A static app is made of three kinds of file:</p>
+                    <ul>
+                        <li><strong>HTML</strong> (<code>index.html</code>) holds the content: headings, text, menus,
+                            sliders and an empty space where a chart or map will go.</li>
+                        <li><strong>CSS</strong> (<code>style.css</code>) sets how it looks: colors, fonts, and how the
+                            layout rearranges itself on a phone.</li>
+                        <li><strong>JavaScript</strong> (<code>app.js</code>) makes it respond. It loads the data and
+                            redraws the chart or map whenever the reader changes a control.</li>
+                    </ul>
+                    <p>You do not need to write any of these yourself. Kilo Code writes JavaScript as readily as
+                        Python. Your job is the same as in the notebooks: decide what the app should do, check that it
+                        does it, and explain your choices.</p>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Tools</h2>
+                    <p>A few libraries do the heavy lifting. Each one has a counterpart that we used in the
+                        notebooks, so you can name it in a request to the agent.</p>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>Task</th>
+                                    <th>In the notebooks</th>
+                                    <th>In the browser</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="white-space: normal;">Query data</td>
+                                    <td style="white-space: normal;">DuckDB</td>
+                                    <td style="white-space: normal;"><a href="https://duckdb.org/docs/api/wasm/overview" target="_blank">DuckDB-WASM</a>,
+                                        the same SQL on the same CSV and Parquet files</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: normal;">Draw charts</td>
+                                    <td style="white-space: normal;">Altair or plotnine</td>
+                                    <td style="white-space: normal;"><a href="https://vega.github.io/vega-lite/" target="_blank">Vega-Lite</a>, which
+                                        Altair is built on, or <a href="https://observablehq.com/plot/"
+                                            target="_blank">Observable Plot</a></td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: normal;">Draw maps</td>
+                                    <td style="white-space: normal;">leafmap</td>
+                                    <td style="white-space: normal;"><a href="https://maplibre.org/maplibre-gl-js/docs/examples/"
+                                            target="_blank">MapLibre GL JS</a>, the library underneath leafmap</td>
+                                </tr>
+                                <tr>
+                                    <td style="white-space: normal;">Lay out the page</td>
+                                    <td style="white-space: normal;"></td>
+                                    <td style="white-space: normal;"><a href="https://picocss.com/" target="_blank">Pico CSS</a> for a clean look with
+                                        no extra work, or <a href="https://getbootstrap.com/docs/5.3/examples/"
+                                            target="_blank">Bootstrap</a> for dashboard grids and menus</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Frameworks such as React, Svelte and Tailwind need a build step that turns source files into
+                        the files GitHub Pages serves. Agents often reach for them, but they add many dependencies
+                        and the course workflow does not run a build. Ask for plain HTML, CSS and JavaScript unless
+                        you have a specific reason not to.</p>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Workflow</h2>
+                    <ol>
+                        <li><strong>Start from a question.</strong> Write down, in one sentence, what a reader should
+                            be able to find out, and which one or two controls let them do it. An app with one
+                            well-chosen chart and one menu is better than a dashboard of ten charts.</li>
+                        <li><strong>Prepare the data.</strong> In your notebook, save the data the app needs as a
+                            small file in <code>web/</code>, such as <code>web/data/emissions.csv</code>,
+                            <code>.parquet</code> or <code>.geojson</code>. Keep only the columns and rows the app
+                            uses.</li>
+                        <li><strong>Ask for the app.</strong> Describe it in plain language and name the constraints:
+                            <pre class="bg-light p-3 rounded mt-2" style="white-space: pre-wrap;"><code>build a static web app in web/ using merely plain html, css and javascript, with no build step. it reads web/data/emissions.csv with duckdb-wasm, has a menu to choose a state and a slider for the year, and draws a line chart with vega-lite. load each library from a cdn at a fixed version. use relative paths for all files.</code></pre>
+                        </li>
+                        <li><strong>Look at it.</strong> Ask Kilo Code to start a preview server, or push and open
+                            your Pages address. Try every control. Compare a few numbers with your notebook to make sure
+                            the app shows the same results.</li>
+                        <li><strong>Read the errors.</strong> If something is blank or broken, open the browser's
+                            developer tools (<code>F12</code>, or <code>Cmd+Option+I</code> on a Mac) and look at the
+                            <strong>Console</strong> tab. Paste the red error messages into Kilo Code. The
+                            <strong>Network</strong> tab shows which files the app tried to load and which ones
+                            failed.</li>
+                        <li><strong>Check it on a phone.</strong> The device toolbar in the developer tools (the phone
+                            icon) shows the app at phone width. Then open it on a real phone. Controls should be large
+                            enough to tap and should sit above the chart on a narrow screen.</li>
+                        <li><strong>Improve it in small steps.</strong> Ask for one change at a time, such as "add a
+                            tooltip showing the exact value" or "put the summary numbers in a row of cards above the
+                            chart", and check each one before asking for the next.</li>
+                    </ol>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Limitations</h2>
+                    <ul>
+                        <li><strong>Every file is public, including any key.</strong> An API key in a static app can be
+                            read by anyone who opens it. An app cannot call a language model or a paid API directly.
+                            Run those steps in your notebook and save the results to a file that the app reads.</li>
+                        <li><strong>Data size.</strong> The reader's browser downloads the data. A few megabytes loads
+                            quickly. Hundreds of megabytes will be slow on a phone, so summarize first or store the data
+                            as Parquet, which DuckDB-WASM can read in pieces.</li>
+                        <li><strong>Pinned versions.</strong> A library loaded from a CDN without a version number
+                            changes when the library does, and the app can break months later. Check that every
+                            library URL includes a version, such as <code>maplibre-gl@5.6.0</code>.</li>
+                    </ul>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Examples</h2>
+                    <p>Find an app worth imitating before you start, and describe it to the agent. Open it with the
+                        developer tools' Network tab showing to see which data files and libraries it loads.</p>
+                    <ul>
+                        <li>The <a href="https://ourworldindata.org/explorers/co2" target="_blank">Our World in Data
+                                CO₂ explorer</a> has menus for the measure and the countries, and switches between a
+                            chart, a map and a table.</li>
+                        <li><a href="https://showyourstripes.info/" target="_blank">Show your stripes</a> is one chart
+                            with one control, and is a model of restraint.</li>
+                        <li><a href="https://climatetrace.org/explore" target="_blank">Climate TRACE</a> maps emissions
+                            by country, sector and individual facility.</li>
+                        <li><a href="https://www.treeequityscore.org/map" target="_blank">Tree Equity Score</a> lets a
+                            reader search for their own neighborhood, which is often the first thing a reader wants to
+                            do.</li>
+                        <li><a href="https://en-roads.climateinteractive.org/" target="_blank">En-ROADS</a> is a
+                            climate policy simulator in which each slider is a policy and projected warming updates as
+                            you move it.</li>
+                        <li>The <a href="https://idl.uw.edu/mosaic/examples/flights-10m.html" target="_blank">Mosaic
+                                flights example</a> filters ten million rows with DuckDB-WASM as fast as you can drag
+                            across a chart.</li>
+                    </ul>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Licenses and credit</h2>
+                    <p>A public repository lets others read your code, but not reuse it, unless you add a license.
+                        Add a <code>LICENSE</code> file from GitHub's template, for example MIT for code, and say in
+                        the README which license covers the data and text. Your app republishes the data it serves,
+                        so check that each data source's license allows that, and give the credit it asks for in the
+                        app itself. Maps built on OpenStreetMap must show "© OpenStreetMap contributors".
+                        <a href="https://choosealicense.com/" target="_blank">choosealicense.com</a> compares the
+                        common choices in plain language.</p>
+                </section>
+
+                <hr class="horizontal dark my-4">
+
+                <section class="py-3">
+                    <h2 class="text-berkeley-blue">Further reading</h2>
+                    <p>ESPM-157 at Berkeley covers the same approach in more depth, with an <a
+                            href="https://espm-157.carlboettiger.info/apps-web-basics" target="_blank">introduction to
+                            HTML, CSS and JavaScript</a>, a long <a
+                            href="https://espm-157.carlboettiger.info/apps-examples" target="_blank">tour of example
+                            apps and libraries</a>, and a guide to <a
+                            href="https://espm-157.carlboettiger.info/apps-licenses" target="_blank">open source
+                            licenses</a>. Its <a href="https://github.com/espm-157/app-template"
+                            target="_blank">app template</a> includes a small <a
+                            href="https://espm-157.github.io/app-template/" target="_blank">starter app</a> that reads
+                        CO₂ data with DuckDB-WASM and draws a chart with Observable Plot.</p>
+                </section>
+
+            </div>
+        </div>
+    </div>
+</div>
